@@ -1,0 +1,699 @@
+/* General Styles */
+body {
+    background-image: url("background.jpg"); 
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Navigation Bar */
+header {
+    background-color: #00796b;
+    padding: 20px; /* Adjust padding as needed */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* Space between logo and nav links */
+    align-items: center; /* Center items vertically */
+}
+
+nav .nav-links {
+    list-style-type: none;
+    display: flex; /* Use flexbox for horizontal layout */
+    padding: 0;
+    margin: 0;
+}
+
+nav .nav-links li {
+    margin-right: 20px; /* Space between links */
+}
+
+nav .nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+nav .nav-links li a:hover {
+    text-decoration: underline;
+}
+/* Search Box */
+.search-box {
+    margin: 10px 0;
+    display: flex;
+    align-items: right;
+    justify-content: right;
+}
+
+.search-box input {
+    width: 80%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-box button {
+    background-color: #00796b;
+    width: 25%;
+    color: white;
+    padding: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background-color: #005a4f;
+}
+
+
+/* Logo Styling */
+.logo img {
+    height: 80px; /* Adjust the size as needed */
+    width: auto;
+}
+
+
+/* Container */
+.container {
+    background: rgba(255, 255, 255, 0.8);
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 0;
+    margin-top: 30px;
+}
+
+/* Flash Messages */
+.flash-messages {
+    list-style-type: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.flash-messages li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+.flash-messages .success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.flash-messages .error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+
+
+/* Categories */
+.categories {
+    margin: 20px 0;
+}
+
+.categories a {
+    margin: 0 15px;
+    font-size: 18px;
+    color: #00796b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.categories a:hover {
+    text-decoration: underline;
+    color: #00796b;
+}
+
+/* Book List - Proper Spacing & Height */
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px; /* More space between books */
+    justify-content: center;
+    margin-top: 30px;
+    padding: 10px;
+}
+
+/* Individual Book - Reduced Height */
+.book {
+    width: 100%;
+    max-width: 200px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 10px; /* Reduced padding */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.2s;
+    height: 350px; /* Minimized height */
+}
+
+.book:hover {
+    transform: scale(1.05);
+}
+
+/* Book Image - Smaller Size */
+.book img {
+    width: 90%;
+    max-width: 140px; /* Reduced image size */
+    height: 170px; /* Set fixed height */
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Book Details */
+.book h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: black;
+}
+
+.book .category {
+    font-weight: bold;
+    color: #1f618d;
+}
+
+/* Details Button */
+.details-link {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 6px 10px;
+    background-color: #00796b;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.details-link:hover {
+    background-color: #005a4f;
+}
+
+
+/* 🔥 FOOTER DESIGN */
+.footer-clean {
+    background-color: #00796b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.footer-row p {
+    margin: 0;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.footer-row p:hover {
+    text-decoration: underline;
+}
+
+.footer-copy {
+    font-size: 13px;
+}
+/* Add to Cart Button */
+.add-to-cart-btn {
+    background-color: #00796b;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #005a4f;
+}
+
+/* Cart Page Styling */
+.cart-items {
+    list-style-type: none;
+    padding: 0;
+}
+
+.cart-items li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.cart-items img {
+    width: 70px;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Remove Button */
+.remove-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 5px 10px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.remove-btn:hover {
+    background-color: #c82333;
+}
+
+/* Continue Shopping Button */
+.continue-shopping {
+    display: inline-block;
+    margin-top: 20px;
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.continue-shopping:hover {
+    background-color: #0056b3;
+}
+
+/* Login & Register Page Styles */
+.auth-container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.auth-container h2 {
+    margin-bottom: 20px;
+    color: #00796b;
+}
+
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-container input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.auth-container button {
+    background-color: #00796b;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background-color: #005a4f;
+}
+
+.auth-container .links {
+    margin-top: 15px;
+}
+
+.auth-container .links a {
+    color: #00796b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-container .links a:hover {
+    text-decoration: underline;
+}
+
+/* Author List Container */
+.author-list {
+    margin-top: 30px;
+    padding: 10px;
+    background: rgba(208, 234, 245, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Featured Authors Title */
+.featured-text {
+    font-size: 26px;
+    font-weight: bold;
+    color: #050505;
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 0;
+}
+
+/* Author Container */
+.author {
+    display: inline-block;
+    width: 200px;
+    margin: 15px;
+    padding: 15px;
+    background-color: rgb(147, 182, 180);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    margin-top: 0;
+}
+
+.author:hover {
+    transform: scale(1.05);
+}
+
+/* Author Image */
+.author img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* Author Name */
+.author h3 {
+    font-size: 16px;
+    color: #030303;
+    margin: 5px 0;
+}
+
+/* No Authors Message */
+.no-authors {
+    font-size: 18px;
+    font-weight: bold;
+    color: #d32f2f;
+    text-align: center;
+    margin-top: 20px;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+}
+
+.custom-link {
+    color: #10aef7; /* Change to your desired color */
+    text-decoration: none;
+}
+
+.custom-link:hover {
+    color: #10aef7; /* Change to your desired hover color */
+}
+
+/* Checkout Page Styles */
+.checkout-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(252, 231, 231, 0.9); /* Slightly more opaque for better contrast */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.checkout-container h2 {
+    margin-bottom: 20px;
+    color: #00796b;
+    text-align: center;
+}
+
+.checkout-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.checkout-container label {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+}
+
+.checkout-container input,
+.checkout-container textarea,
+.checkout-container select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 5px;
+    border: 1px solid #1a1919;
+    border-radius: 5px;
+}
+
+.checkout-container textarea {
+    resize: vertical;
+}
+
+.checkout-container button {
+    background-color: #00796b;
+    color: rgb(255, 253, 253); /* Ensure text is visible */
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.checkout-container button:hover {
+    background-color: #005a4f;
+}
+
+/* Order Summary */
+.order-summary {
+    margin-top: 20px;
+    padding: 10px;
+    background: rgba(208, 234, 245, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.order-summary h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.order-summary ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.order-summary li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.order-summary .total {
+    font-weight: bold;
+    color: #00796b;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .checkout-container {
+        padding: 15px;
+    }
+
+    .checkout-container input,
+    .checkout-container textarea,
+    .checkout-container select {
+        width: 100%;
+    }
+}
+
+/* Order History Styles */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    color: #00796b;
+}
+
+.order-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-list li {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    margin-bottom: 10px;
+}
+
+.order-list h3 {
+    margin: 0;
+    font-size: 1.4em;
+    color: #0f0f0f;
+}
+
+.order-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+.order-list ul li {
+    padding: 5px 0;
+    font-size: 1em;
+    color: #251bad;
+}
+
+.order-list p {
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+}
+
+.pagination-wrapper {
+    display: flex;
+    justify-content: flex-end; /* Aligns the pagination to the right */
+    margin-top: 10px;
+    width: 100%; /* Ensures the wrapper takes full width */
+}
+
+.pagination-container {
+    background-color: rgba(137, 203, 231, 0.8);
+    width: 300px; /* Adjust width as needed */
+}
+
+.pagination {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 5px;
+    justify-content:center;
+}
+
+.pagination-link {
+    display: block;
+    padding: 8px 12px;
+    color: #007bff;
+    text-decoration: none;
+    border: 2px solid #030303;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination-link:hover {
+    background-color: #eff1f3;
+    color: #0056b3;
+}
+
+.pagination-link.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.pagination-ellipsis {
+    padding: 8px 12px;
+    color: #131212;
+}
+
+/* Swiper Navigation Arrows */
+.swiper-button-next, .swiper-button-prev {
+    color: #380303; /* Arrow color */
+    width: 5px; /* Width of the arrow button */
+    height: 5px; /* Height of the arrow button */
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+    border-radius: 50%; /* Circular shape */
+    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    display: flex; /* Center the arrow icon */
+    justify-content: center; /* Center the arrow icon */
+    align-items: center; /* Center the arrow icon */
+    z-index: 10; /* Ensure arrows are above other elements */
+    cursor: pointer; /* Change cursor to pointer on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+    position: absolute; /* Position relative to the swiper container */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Adjust for perfect centering */
+}
+
+.swiper-button-next:hover, .swiper-button-prev:hover {
+    background-color: rgba(255, 255, 255, 1); /* Fully opaque on hover */
+}
+
+.swiper-button-next {
+    right: 0; /* Position from the right edge of the swiper container */
+    margin-right: 25px; /* Add some margin for spacing */
+}
+
+.swiper-button-prev {
+    left: 0; /* Position from the left edge of the swiper container */
+    margin-left: 25px; /* Add some margin for spacing */
+}
+
+/* Ensure the swiper container has relative positioning */
+.swiper-container {
+    position: relative; /* This makes the arrows position relative to the container */
+}
+
+@media (max-width: 768px) {
+    nav .nav-links {
+        flex-direction: column; /* Stack links vertically on smaller screens */
+        align-items: center; /* Center items */
+    }
+
+    nav .nav-links li {
+        margin: 10px 0; /* Space between links */
+    }
+}
+
+/* ✅ SLIDER CSS START */
+.slider {
+    width: 100%;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;        /* VERY IMPORTANT */
+    height: 100%;       /* VERY IMPORTANT */
+    object-fit: cover;  /* FULL COVER */
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+/* ✅ SLIDER CSS END */
+
+

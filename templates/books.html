@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book List</title>
+</head>
+<body>
+    <h2>Book List</h2>
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.name }}</strong> by {{ book.author }} - ₹{{ book.price }}
+                <br>
+                <img src="{{ book.image_url }}" alt="Book Image" width="100">
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

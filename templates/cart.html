@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - Book Store{% endblock %}
+
+{% block content %}
+    <h2>Your Shopping Cart</h2>
+
+    {% if cart_items %}
+    <ul class="cart-items">
+        {% for book in cart_items %}
+        <li>
+            <img src="{{ book.image_url }}" alt="{{ book.name }}">
+            <h3>{{ book.name }}</h3>
+            <p><strong>By:</strong> {{ book.author }}</p>
+            <p><strong>Price:</strong> ₹{{ book.price }}</p>
+            <a href="{{ url_for('remove_from_cart', book_id=book.id) }}" class="remove-btn">Remove</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total: ₹{{ total_price }}</h3>
+
+    <!-- Proceed to Checkout Button -->
+    <a href="{{ url_for('checkout') }}" class="checkout-btn">Proceed to Checkout</a>
+    <a href="/" class="continue-shopping">Continue Shopping</a>
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+{% endblock %}

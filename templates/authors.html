@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authors</title>
+</head>
+<body>
+    <h1>Authors</h1>
+    <ul>
+        {% for author in authors %}
+        <li>
+            <img src="{{ author.image_url }}" alt="{{ author.name }}" width="50">
+            {{ author.name }}
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

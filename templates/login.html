@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Book Store{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2>Login</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+    <div class="links">
+        <p>Don't have an account? <a href="/register">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

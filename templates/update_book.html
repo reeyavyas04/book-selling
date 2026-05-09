@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Update Book</h2>
+<form method="POST">
+    <label for="name">Book Name:</label>
+    <input type="text" name="name" id="name" value="{{ book.name }}" required>
+
+    <label for="author">Author:</label>
+    <input type="text" name="author" id="author" value="{{ book.author }}" required>
+
+    <label for="price">Price:</label>
+    <input type="number" name="price" id="price" value="{{ book.price }}" step="0.01" required>
+
+    <label for="category">Category:</label>
+    <input type="text" name="category" id="category" value="{{ book.category }}" required>
+
+    <label for="image_url">Image URL:</label>
+    <input type="text" name="image_url" id="image_url" value="{{ book.image_url }}">
+
+    <button type="submit">Update Book</button>
+</form>
+
+<a href="{{ url_for('books') }}">Back to Book List</a>
+{% endblock %}

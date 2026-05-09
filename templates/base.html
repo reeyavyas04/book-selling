@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Book Store{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Include Swiper CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="{{ url_for('index') }}">
+                    <img src="{{ url_for('static', filename='BOOK_LOGO.png') }}" alt="Book Store Logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('categories') }}">Categories</a></li>
+                {% if session.get('user_id') %}
+                    <li><a href="{{ url_for('order_history') }}">Order History</a></li>
+                    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('login') }}">Login</a></li>
+                    <li><a href="{{ url_for('register') }}">Register</a></li>
+                {% endif %}
+                <li><a href="{{ url_for('cart') }}">🛒Cart (<span id="cart-count">{{ cart_count or 0 }}</span>)</a></li>
+            </ul>
+            <!-- SINGLE SEARCH BOX -->
+        <form class="search-box" action="{{ url_for('index') }}" method="GET">
+            <input type="text" name="search" placeholder="Search books, authors...">
+            <button type="submit">Search</button>
+        </form>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <ul class="flash-messages">
+              {% for category, message in messages %}
+                <li class="{{ category }}">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+    {% block extra_content %}{% endblock %}
+
+    <footer class="footer-clean">
+    <div class="footer-row">
+        <p>About Us</p>
+        <p>Contact</p>
+        <p>Privacy Policy</p>
+        <p>FAQ</p>
+    </div>
+
+    <p class="footer-copy">© 2025 Book Store</p>
+</footer>
+
+    <!-- Include Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

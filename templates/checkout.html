@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - Book Store{% endblock %}
+
+{% block content %}
+    <div class="checkout-container">
+        <h2>Checkout</h2>
+
+        {% if cart_items %}
+        <ul class="cart-items">
+            {% for book in cart_items %}
+            <li>
+                <img src="{{ book.image_url }}" alt="{{ book.name }}">
+                <h3>{{ book.name }}</h3>
+                <p><strong>By:</strong> {{ book.author }}</p>
+                <p><strong>Price:</strong> ₹{{ book.price }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <h3>Total: ₹{{ total_price }}</h3>
+
+        <form action="{{ url_for('process_checkout') }}" method="POST">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="address">Address:</label>
+                <textarea id="address" name="address" required></textarea>
+            </div>
+            <div>
+                <label for="payment_method">Payment Method:</label>
+                <select id="payment_method" name="payment_method" required>
+                    <option value="credit_card">Credit Card</option>
+                    <option value="paypal">PayPal</option>
+                </select>
+            </div>
+            <button type="submit">Place Order</button>
+        </form>
+        {% else %}
+        <p>Your cart is empty.</p>
+        {% endif %}
+    </div>
+{% endblock %}

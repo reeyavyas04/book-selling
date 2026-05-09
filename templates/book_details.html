@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="book-details">
+            <img src="{{ book.image_url }}" alt="{{ book.name }}">
+            <h2>{{ book.name }}</h2>
+            <p><strong>By:</strong> {{ book.author }}</p>
+            <p><strong>Price:</strong> ${{ book.price }}</p>
+            <p><strong>Category:</strong> {{ book.category }}</p>
+
+            <!-- Add to Cart Button -->
+            <form action="{{ url_for('add_to_cart', book_id=book.id) }}" method="post">
+                <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Book Store. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
